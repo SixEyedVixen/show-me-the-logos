@@ -1,6 +1,6 @@
 #include <windows.h>
-// Keep the upstream notice in the standalone ASI as well as the setup scripts.
-VISE_NOTICE RCDATA "VISE-LICENSE.txt"
+// Keep the upstream notice in the standalone ASI.
+VISE_NOTICE RCDATA "@VISE_NOTICE_PATH@"
 VS_VERSION_INFO VERSIONINFO
  FILEVERSION 0,1,1,0
  PRODUCTVERSION 0,1,1,0

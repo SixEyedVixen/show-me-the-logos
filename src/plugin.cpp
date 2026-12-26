@@ -74,8 +74,8 @@ void VISE_CALL on_tick(void*,double dt) noexcept {
 }
 }
 VISE_PLUGIN_ENTRY(const vise_host_api_v1* api,vise_plugin_info_v1* info) {
-    // Only the ABI 1.2 prefix is needed. v0.5.2's manifest says 1.1 but its
-    // current header includes later optional slots; never read beyond host size.
+    // Only the ABI 1.2 prefix is needed, even when built against a newer SDK.
+    // Never read optional host slots beyond the advertised table size.
     constexpr auto required=offsetof(vise_host_api_v1,target_image)+sizeof(api->target_image);
     if (!api || !info) return VISE_ERR_INVALID_ARG;
     if (api->size<required || api->abi_major!=1 || api->abi_minor<2) return VISE_ERR_ABI_MISMATCH;
